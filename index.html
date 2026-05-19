@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>SkillStack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-layer">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-logo">⚡</div>
+    <div class="loader-spinner"></div>
+    <p class="loader-text">Loading SkillStack...</p>
+  </div>
+
+  <!-- Main App -->
+  <div class="app-container" id="app-container">
+
+    <!-- ========== WELCOME SCREEN ========== -->
+    <div id="welcome-screen" class="screen active">
+      <div class="welcome-content">
+        <div class="badge-pill">
+          <span class="badge-dot"></span> BETA v1.0
+        </div>
+
+        <div class="hero-logo">
+          <div class="logo-glow"></div>
+          <span class="logo-icon">⚡</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-slide">Skill</span><span class="title-accent">Stack</span>
+        </h1>
+
+        <div class="typing-wrap">
+          <span class="typing-text" id="typing-text"></span>
+          <span class="typing-cursor">|</span>
+        </div>
+
+        <p class="hero-desc">
+          Stack skills like building blocks.<br>One lesson at a time.
+        </p>
+
+        <div class="hero-actions">
+          <button onclick="navigateTo('register-screen')" class="btn-primary">
+            <span class="btn-shine"></span>
+            <span class="btn-text">Start Learning</span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+          <button onclick="navigateTo('login-screen')" class="btn-ghost">
+            I already have an account
+          </button>
+        </div>
+
+        <div class="hero-footer">
+          <div class="trust-badges">
+            <span>🔒 Secure</span>
+            <span>📊 Track Progress</span>
+            <span>🏆 Earn Skills</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== REGISTER SCREEN ========== -->
+    <div id="register-screen" class="screen">
+      <div class="screen-inner">
+        <button class="back-btn" onclick="navigateTo('welcome-screen')">← Back</button>
+
+        <h2>Create Account</h2>
+        <p class="screen-subtitle">Begin stacking skills</p>
+
+        <button onclick="googleLogin()" class="btn-google">
+          <span class="google-icon-wrap">G</span>
+          Continue with Google
+        </button>
+
+        <div class="divider-row">
+          <span class="divider-line"></span>
+          <span class="divider-label">or</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <div class="input-field">
+          <span class="input-icon">👤</span>
+          <input type="text" id="name" placeholder="Full name" autocomplete="name">
+        </div>
+
+        <div class="input-field">
+          <span class="input-icon">📧</span>
+          <input type="email" id="email" placeholder="Email address" autocomplete="email">
+        </div>
+
+        <div class="input-field">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="password" placeholder="Password" autocomplete="new-password">
+          <button class="toggle-password" onclick="togglePassword('password', this)">👁️</button>
+        </div>
+
+        <div class="password-strength" id="password-strength"></div>
+
+        <button onclick="emailRegister()" class="btn-primary">
+          <span class="btn-shine"></span>
+          <span class="btn-text">Create Free Account</span>
+        </button>
+
+        <p class="screen-footer">
+          Already a member? <span onclick="navigateTo('login-screen')" class="text-link">Sign in</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- ========== LOGIN SCREEN ========== -->
+    <div id="login-screen" class="screen">
+      <div class="screen-inner">
+        <button class="back-btn" onclick="navigateTo('welcome-screen')">← Back</button>
+
+        <h2>Welcome Back</h2>
+        <p class="screen-subtitle">Continue your journey</p>
+
+        <button onclick="googleLogin()" class="btn-google">
+          <span class="google-icon-wrap">G</span>
+          Continue with Google
+        </button>
+
+        <div class="divider-row">
+          <span class="divider-line"></span>
+          <span class="divider-label">or</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <div class="input-field">
+          <span class="input-icon">📧</span>
+          <input type="email" id="login-email" placeholder="Email address" autocomplete="email">
+        </div>
+
+        <div class="input-field">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+          <button class="toggle-password" onclick="togglePassword('login-password', this)">👁️</button>
+        </div>
+
+        <p class="forgot-link">Forgot password?</p>
+
+        <button onclick="emailLogin()" class="btn-primary">
+          <span class="btn-shine"></span>
+          <span class="btn-text">Sign In</span>
+        </button>
+
+        <p class="screen-footer">
+          New here? <span onclick="navigateTo('register-screen')" class="text-link">Create account</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- ========== DASHBOARD SCREEN ========== -->
+    <div id="dashboard-screen" class="screen">
+      <div class="dash-scroll">
+
+        <!-- Skeleton Loader (hidden after load) -->
+        <div class="skeleton-wrap" id="skeleton-wrap">
+          <div class="skeleton skeleton-avatar"></div>
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text short"></div>
+          <div class="skeleton-row">
+            <div class="skeleton skeleton-box"></div>
+            <div class="skeleton skeleton-box"></div>
+            <div class="skeleton skeleton-box"></div>
+          </div>
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+
+        <!-- Real Content -->
+        <div class="dash-content" id="dash-content" style="display:none;">
+          <div class="dash-header">
+            <div class="dash-logo">⚡</div>
+            <div>
+              <h1>SkillStack</h1>
+              <p class="dash-greeting" id="dash-greeting">Good morning</p>
+            </div>
+            <div class="dash-actions">
+              <button class="icon-btn">🔔</button>
+              <button class="icon-btn" onclick="logout()">🚪</button>
+            </div>
+          </div>
+
+          <div class="user-card-dash">
+            <div class="user-avatar-dash" id="user-avatar-dash">👤</div>
+            <div class="user-details">
+              <p class="user-name-dash" id="user-name">Student</p>
+              <p class="user-email-dash" id="user-email">student@skillstack.com</p>
+            </div>
+            <div class="user-level">Lv. 1</div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card-dash">
+              <div class="stat-icon-dash">📚</div>
+              <p class="stat-num" id="stat-courses">4</p>
+              <p class="stat-label-dash">Enrolled</p>
+            </div>
+            <div class="stat-card-dash">
+              <div class="stat-icon-dash">✅</div>
+              <p class="stat-num" id="stat-completed">1</p>
+              <p class="stat-label-dash">Completed</p>
+            </div>
+            <div class="stat-card-dash">
+              <div class="stat-icon-dash">🔥</div>
+              <p class="stat-num" id="stat-streak">3</p>
+              <p class="stat-label-dash">Day Streak</p>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h3>Continue Learning</h3>
+            <span class="section-action">View All →</span>
+          </div>
+
+          <div class="course-list-dash">
+            <div class="course-card-dash">
+              <div class="course-icon-dash blue">💻</div>
+              <div class="course-info-dash">
+                <p class="course-name-dash">Web Development</p>
+                <p class="course-progress-text">4 of 12 lessons</p>
+                <div class="progress-track"><div class="progress-fill-dash" style="width:33%"></div></div>
+              </div>
+              <span class="course-chevron">›</span>
+            </div>
+
+            <div class="course-card-dash">
+              <div class="course-icon-dash green">🎨</div>
+              <div class="course-info-dash">
+                <p class="course-name-dash">UI/UX Design</p>
+                <p class="course-progress-text">2 of 10 lessons</p>
+                <div class="progress-track"><div class="progress-fill-dash" style="width:20%"></div></div>
+              </div>
+              <span class="course-chevron">›</span>
+            </div>
+
+            <div class="course-card-dash">
+              <div class="course-icon-dash amber">📊</div>
+              <div class="course-info-dash">
+                <p class="course-name-dash">Data Science</p>
+                <p class="course-progress-text">0 of 8 lessons</p>
+                <div class="progress-track"><div class="progress-fill-dash" style="width:0%"></div></div>
+              </div>
+              <span class="course-chevron">›</span>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h3>Today's Goal</h3>
+          </div>
+
+          <div class="goal-card">
+            <div class="goal-ring">
+              <svg viewBox="0 0 36 36">
+                <path class="goal-bg" d="M18 2a16 16 0 1 1 0 32 16 16 0 1 1 0-32"/>
+                <path class="goal-fill" id="goal-fill" stroke-dasharray="25, 100" d="M18 2a16 16 0 1 1 0 32 16 16 0 1 1 0-32"/>
+              </svg>
+              <span class="goal-percent">25%</span>
+            </div>
+            <div class="goal-info">
+              <p class="goal-title">Complete 1 lesson today</p>
+              <p class="goal-sub">Keep your 3-day streak alive!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
